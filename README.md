@@ -1,0 +1,29 @@
+# openVaim mod
+
+A modded version of the openVaim 1.6.2 aim trainer. Unofficial, made for personal use.
+
+## Install (Windows)
+
+1. On this page: **Code > Download ZIP**. Unzip it.
+2. Double-click **INSTALL.bat**.
+
+If you don't have openVaim yet, it downloads the official 1.6.2 setup from [its own page](https://github.com/unkwsr/open-aim/releases/tag/v1.6.2), checks that the file is genuine and starts it. Start openVaim once so it can download the game (about 20 GB of free space), close it, and press Enter in the installer window. Then the mod goes in.
+
+Windows may warn about a downloaded file: choose *More info > Run anyway*. The original file is kept, and **RESTORE-ORIGINAL.bat** puts it back.
+
+An official openVaim update replaces the mod. The mod only fits version 1.6.2.
+
+## What is different
+
+- **Bots that move more like players**: they strafe, peek, trade, push and use flashes and smokes. The BOTS panel turns each of these on or off.
+- **Strafing** and **Pushing** switches for each drill, in the bottom row of the lobby and on the Esc screen. Pushing off: bots don't come at you when they get info.
+- **Random playlist**: eight random drills, about 20 minutes, and new ones when it ends.
+- **Esc screen**: the playlist on the left, the drill's settings (enemy rank, strafing, pushing, round length) on the right.
+- **Duel Ladder**: 30 duels one by one against better and better bots.
+- **New drills**: clutches, holds with trades, and flanks on many maps.
+
+Your own settings, history and playlists are not touched. Drills with changed bots don't post to the online leaderboard.
+
+## Licence
+
+MIT, see LICENSE. Based on [open-aim](https://github.com/unkwsr/open-aim) by its authors; this mod is not made or supported by them.
