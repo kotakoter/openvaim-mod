@@ -5,7 +5,7 @@ param([string]$Folder, [switch]$Restore, [string[]]$Places,
   [string]$SetupSha = 'A878805B718EC83E0F07F015D59B6FE3E9FD32EC88F98A751CDDBA4AD0B7153A')
 $ErrorActionPreference = 'Stop'
 $original = '798AA294576184030F279C588D7F4A1E1B8362517D19E50708E6D12B2D6105A3'
-$modded = '9AEBCCDB40BCEB6777D2673F0D8F193AA50A73B7C11B58DC625B29C769E4A6FD'
+$modded = 'D19E7D90211FB7D59C7E954DDCD4F52619A2E1EA5C53D9DB7FBBA646672D2C41'
 function Get-Sha([string]$file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
 function Test-App([string]$dir) { $dir -and (Test-Path -LiteralPath (Join-Path $dir 'openVaim.exe')) -and (Test-Path -LiteralPath (Join-Path $dir 'resources\app.asar')) }
 

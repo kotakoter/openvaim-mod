@@ -11,12 +11,16 @@ If you don't have openVaim yet, it downloads the official 1.6.2 setup from [its 
 
 Windows may warn about a downloaded file: choose *More info > Run anyway*. The original file is kept, and **RESTORE-ORIGINAL.bat** puts it back.
 
-An official openVaim update replaces the mod. The mod only fits version 1.6.2.
+**openVaim 2.0 and the mod:** the mod only fits version 1.6.2. When openVaim offers an update, press *Cancel*. In the modded version the update button doesn't install anything, so the mod stays. If you already updated to 2.0, the mod is gone: uninstall openVaim (choose *Keep my settings*), then run INSTALL.bat.
+
+**Updating the mod:** download the ZIP again and run INSTALL.bat.
 
 ## What is different
 
 - **Bots that move more like players**: they strafe, peek, trade, push and use flashes and smokes. The BOTS panel turns each of these on or off.
 - **Strafing** and **Pushing** switches for each drill, in the bottom row of the lobby and on the Esc screen. Pushing off: bots don't come at you when they get info.
+- **Aim Rush teams** (Boxyard, Layout 1 and 2): the five enemies have jobs: entry, flasher, smoker, lurker and riflers, in a new mix every wave. In Boxyard they run in through doorways; in the Layouts they start out of sight.
+- **The same start for everyone**: enemy ranks and drill switches come with the mod. Bots move by their rank, so this decides how they play. Ranks you picked yourself stay.
 - **Random playlist**: eight random drills, about 20 minutes, and new ones when it ends.
 - **Esc screen**: the playlist on the left, the drill's settings (enemy rank, strafing, pushing, round length) on the right.
 - **Duel Ladder**: 30 duels one by one against better and better bots.
