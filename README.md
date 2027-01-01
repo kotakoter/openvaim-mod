@@ -7,7 +7,9 @@ A modded version of the openVaim 1.6.2 aim trainer. Unofficial, made for persona
 1. On this page: **Code > Download ZIP**. Unzip it.
 2. Double-click **INSTALL.bat**.
 
-If you don't have openVaim yet, it downloads the official 1.6.2 setup from [its own page](https://github.com/unkwsr/open-aim/releases/tag/v1.6.2), checks that the file is genuine and starts it. Start openVaim once so it can download the game (about 20 GB of free space), close it, and press Enter in the installer window. Then the mod goes in.
+If you don't have openVaim yet, it downloads the official 1.6.2 setup from [its own page](https://github.com/unkwsr/open-aim/releases/tag/v1.6.2), checks that the file is genuine and starts it. When the setup is done, close openVaim if it opened, and press Enter in the installer window. Then the mod goes in. The first start downloads the game (about 20 GB of free space).
+
+**Did it work?** The training lobby has a **BOTS** button at the top, and **Esc** in a round shows the playlist on the left and the drill settings on the right. If you don't see them, the mod is not running: run INSTALL.bat again and read what it says.
 
 Windows may warn about a downloaded file: choose *More info > Run anyway*. The original file is kept, and **RESTORE-ORIGINAL.bat** puts it back.
 

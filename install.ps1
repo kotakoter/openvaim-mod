@@ -9,20 +9,29 @@ $modded = 'D19E7D90211FB7D59C7E954DDCD4F52619A2E1EA5C53D9DB7FBBA646672D2C41'
 function Get-Sha([string]$file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
 function Test-App([string]$dir) { $dir -and (Test-Path -LiteralPath (Join-Path $dir 'openVaim.exe')) -and (Test-Path -LiteralPath (Join-Path $dir 'resources\app.asar')) }
 
+# 2.0 and newer have no app.asar, so the mod can't go into them
+function Test-New([string]$dir) { $dir -and (Test-Path -LiteralPath (Join-Path $dir 'openVaim.exe')) -and -not (Test-Path -LiteralPath (Join-Path $dir 'resources/app.asar')) -and (Test-Path -LiteralPath (Join-Path $dir 'resources/app/package.json')) }
+$tooNew = 'This is openVaim 2.0 or newer, and the mod only fits 1.6.2. Uninstall openVaim in Windows Settings > Apps (choose "Keep my settings"), then run INSTALL.bat again: it gets 1.6.2 for you. Nothing was changed.'
+
 function Find-App {
-  if ($Places) { return $Places | Where-Object { Test-App $_ } | Select-Object -First 1 }
+  if ($Places) { $all = $Places } else {
   $all = @(Get-Process openVaim -ErrorAction SilentlyContinue | Where-Object { $_.Path } | ForEach-Object { Split-Path $_.Path })
   $all += Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
     Where-Object { $_.DisplayName -like 'openVaim*' -and $_.DisplayIcon } | ForEach-Object { Split-Path ($_.DisplayIcon -replace ',\d+$', '').Trim('"') }
   $all += Get-PSDrive -PSProvider FileSystem | ForEach-Object { Join-Path $_.Root 'openVaim' }
   $all += (Join-Path $env:LOCALAPPDATA 'Programs\openVaim'), (Join-Path $env:ProgramFiles 'openVaim')
-  $all | Where-Object { Test-App $_ } | Select-Object -First 1
+  }
+  $hit = $all | Where-Object { Test-App $_ } | Select-Object -First 1
+  if (-not $hit -and ($all | Where-Object { Test-New $_ })) { throw $tooNew }
+  $hit
 }
 function Select-App {
   Add-Type -AssemblyName System.Windows.Forms
   $pick = New-Object System.Windows.Forms.FolderBrowserDialog
   $pick.Description = 'Choose the folder that has openVaim.exe in it'
-  if ($pick.ShowDialog() -ne 'OK' -or -not (Test-App $pick.SelectedPath)) { throw 'No folder with openVaim.exe was chosen. Nothing was changed.' }
+  $ok = $pick.ShowDialog() -eq 'OK'
+  if ($ok -and (Test-New $pick.SelectedPath)) { throw $tooNew }
+  if (-not $ok -or -not (Test-App $pick.SelectedPath)) { throw 'No folder with openVaim.exe was chosen. Nothing was changed.' }
   $pick.SelectedPath
 }
 function Install-App {
@@ -36,11 +45,11 @@ function Install-App {
   'Starting the official setup. Follow its steps.' | Out-Host
   Start-Process -FilePath $file -Wait
   '' | Out-Host
-  'Now start openVaim once and let it download the game (needs about 20 GB of free space).' | Out-Host
-  [void](Read-Host 'When you see the lobby, CLOSE openVaim and press Enter here')
+  'If openVaim opened by itself, CLOSE it now. If it offers an update, press Cancel: the update would leave the mod out.' | Out-Host
+  [void](Read-Host 'When openVaim is closed, press Enter here to put the mod in')
 }
 
-if ($Folder) { if (-not (Test-App $Folder)) { throw "openVaim.exe was not found in $Folder" } }
+if ($Folder) { if (Test-New $Folder) { throw $tooNew }; if (-not (Test-App $Folder)) { throw "openVaim.exe was not found in $Folder" } }
 else {
   $Folder = Find-App
   if (-not $Folder -and -not $Restore) {
@@ -72,4 +81,5 @@ elseif (-not ((Test-Path -LiteralPath $backup) -and (Get-Sha $backup) -eq $origi
 if ((Get-Sha $backup) -ne $original) { throw 'The backup failed. Nothing was changed.' }
 Copy-Item -LiteralPath $source $target -Force
 if ((Get-Sha $target) -ne $modded) { Copy-Item -LiteralPath $backup $target -Force; throw 'The copy failed, the original was put back.' }
-'Installed. Start openVaim as usual.'
+'The mod is installed. Start openVaim as usual; on a new PC it first downloads the game (about 20 GB).'
+'Check: the training lobby has a BOTS button at the top, and Esc in a round shows the playlist and the drill settings. If not, the mod is not running.'
