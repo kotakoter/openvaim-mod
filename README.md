@@ -21,7 +21,11 @@ Windows may warn about a downloaded file: choose *More info > Run anyway*. The o
 
 - **Bots that move more like players**: they strafe, peek, trade, push and use flashes and smokes. The BOTS panel turns each of these on or off.
 - **Strafing** and **Pushing** switches for each drill, in the bottom row of the lobby and on the Esc screen. Pushing off: bots don't come at you when they get info.
-- **Aim Rush teams** (Boxyard, Layout 1 and 2): the five enemies have jobs: entry, flasher, smoker, lurker and riflers, in a new mix every wave. In Boxyard they run in through doorways; in the Layouts they start out of sight.
+- **Aim Rush teams** (Boxyard, Layout 1 and 2): the five enemies have jobs: entry, flasher, smoker, lurker and riflers, in a new mix every wave. They start out of your sight. Flashers use Phoenix, Skye, Yoru, Reyna and Breach flashes.
+- **Bots per wave** (1-10) and **Endless bots** for the Aim Rush teams: with Endless on there are no waves, and a new bot comes as soon as one dies.
+- **Crosshair placement**: a drill for each of 12 maps, with still enemies at real angles along the map's own routes. Only headshots count and you can't die.
+- **Tracking**: distance, bumps, jumps, speed and movement on the Esc screen, in force when you resume (the clock and the score start again). The bot strafes, turns and stops more like a player.
+- **Shorter drill list**: the same scenario in different places of a map is one card with a button for each place.
 - **The same start for everyone**: enemy ranks and drill switches come with the mod. Bots move by their rank, so this decides how they play. Ranks you picked yourself stay.
 - **Random playlist**: eight random drills, about 20 minutes, and new ones when it ends.
 - **Esc screen**: the playlist on the left, the drill's settings (enemy rank, strafing, pushing, round length) on the right.
